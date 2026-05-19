@@ -1,0 +1,143 @@
+body { 
+    margin: 0; background-color: #2e314f; color: white; 
+    font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden; 
+    display: flex; flex-direction: column; 
+}
+
+header { 
+    height: 12vh; 
+    background: rgba(0,0,0,0.5); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 40px; 
+    border-bottom: 2px solid #d4af37;
+    position: relative;
+    z-index: 1001;
+}
+
+/* --- CONTENEDORES BALANCEADOS PARA CENTRADO --- */
+.logo-container { 
+    width: 30%; /* Le damos un poquito más de aire por si los logos son anchos */
+    display: flex; 
+    align-items: center; 
+    justify-content: flex-start;
+    gap: 15px; /* Esto separa un logo del otro */
+}
+
+#logo-institucional, #logo-secundario { 
+    max-height: 8vh !important; 
+    width: auto; 
+    object-fit: contain; 
+}
+
+/* FECHAS: Ahora con flex 1 ocupan el centro real */
+.fechas-container { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+}
+
+#fecha-greg { font-size: 1.4rem; color: #d4af37; font-weight: 700; text-transform: capitalize; }
+#fecha-heb { font-size: 1.1rem; color: #ffffff; font-weight: 400; margin-top: 4px; }
+
+#reloj { 
+    width: 25%; /* Espacio fijo a la derecha, igual al logo */
+    font-size: 4rem; 
+    font-weight: 200; 
+    text-align: right; 
+}
+
+/* --- RESTO DEL CONTENIDO --- */
+.contenedor-dividido { flex: 1; display: flex; height: 80vh; overflow: hidden; }
+
+.col-texto { 
+    width: 45%; display: flex; align-items: center; justify-content: center; 
+    position: relative; overflow: hidden; transition: width 0.5s ease;
+}
+#escalera-mensajes { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* 1. Todos los mensajes nacen invisibles y "atrás" */
+.mensaje-item {
+    position: absolute; 
+    width: 90%; 
+    text-align: center;
+    transition: all 1s ease-in-out; /* Transición suave de 1 segundo */
+    opacity: 0; 
+    visibility: hidden;
+    transform: translateY(20px); /* Viene un poquito desde abajo */
+    line-height: 1.1;
+}
+
+/* 2. Solo el que tiene la clase 'enfocado' se hace visible */
+.mensaje-item.enfocado { 
+    opacity: 1; 
+    visibility: visible;
+    transform: translateY(0); 
+    font-size: 4.5rem; 
+    font-weight: 800; 
+    color: #f5d76e; 
+    z-index: 10; 
+}
+
+.col-fotos { width: 55%; padding: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; transition: width 0.5s ease; }
+.marco-foto { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.1); border-radius: 20px; }
+#foto-principal { max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+footer { height: 8vh; background: #5d1a1a; display: flex; align-items: center; overflow: hidden; width: 100%; position: relative; z-index: 1001; }
+.noticiero { width: 100%; height: 100%; display: flex; align-items: center; }
+#texto-zocalo { color: white; font-size: 2.5rem; font-weight: bold; white-space: nowrap; padding-right: 100px; }
+
+#overlay-evento {
+    display: none; position: fixed; top: 12vh; left: 0; width: 100%; height: 80vh; 
+    background: #2e314f; color: #f5d76e; z-index: 1000; 
+    justify-content: center; align-items: center; font-size: 5rem; text-align: center; 
+    padding: 40px; font-weight: 900; line-height: 1.2;
+    border-top: 3px solid #d4af37; border-bottom: 3px solid #d4af37;
+}
+/* ── MODO: SIN MENSAJES (col-texto oculta, foto centrada) ─────── */
+body.sin-mensajes .col-texto {
+    display: none !important;
+}
+body.sin-mensajes .col-fotos {
+    width: 100% !important;
+}
+
+/* ── MODO: SIN MENSAJES (col-texto oculta, foto centrada) ─────── */
+body.sin-mensajes .col-texto {
+    display: none !important;
+}
+body.sin-mensajes .col-fotos {
+    width: 100% !important;
+}
+
+/* ── MODO FOTO COMPLETA ───────────────────────────────────────── */
+/* Usamos position:fixed para garantizar que tape absolutamente todo,
+   sin depender del flex layout del body */
+body.modo-foto-completa header,
+body.modo-foto-completa footer,
+body.modo-foto-completa .contenedor-dividido {
+    visibility: hidden !important;
+}
+#foto-completa-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: #000;
+    z-index: 9000;
+    align-items: center;
+    justify-content: center;
+}
+body.modo-foto-completa #foto-completa-overlay {
+    display: flex !important;
+}
+#foto-completa-overlay img {
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
